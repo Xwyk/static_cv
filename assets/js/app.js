@@ -24,11 +24,11 @@ function displayInfos(data) {
     jobTitleEl.classList.add('loaded');
   }
   if (locationEl) {
-    locationEl.textContent = `📍 ${data.city}`;
+    locationEl.textContent = `Basé à ${data.city}`;
     locationEl.classList.add('loaded');
   }
   if (educationEl) {
-    educationEl.textContent = `🎓 ${data.degree}`;
+    educationEl.textContent = `Formation ${data.degree}`;
     educationEl.classList.add('loaded');
   }
   if (data.description && descriptionEl) {
@@ -43,28 +43,24 @@ function displayInfos(data) {
   }
 }
 
+function entry(aside, title, subtitle, text) {
+  return `
+    <article class="entry">
+      <p class="entry-aside"><span class="mark">${aside}</span></p>
+      <div>
+        <h3 class="entry-title">${title}</h3>
+        ${subtitle ? `<p class="entry-sub">${subtitle}</p>` : ''}
+        ${text ? `<p class="entry-text">${text}</p>` : ''}
+      </div>
+    </article>
+  `;
+}
+
 function displayExperiences(experiences) {
   const container = document.querySelector('.experiences-grid');
   if (!container) return;
 
-  const html = experiences
-    .map(
-      exp => `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">${exp.title}</h3>
-          <p class="card-subtitle">${exp.company}</p>
-        </div>
-        <span class="card-year">${exp.year}</span>
-      </div>
-      <p class="card-description">${exp.description}</p>
-    </div>
-  `
-    )
-    .join('');
-
-  container.innerHTML = html;
+  container.innerHTML = experiences.map(exp => entry(exp.year, exp.title, exp.company, exp.description)).join('');
   showSection('experiences');
 }
 
@@ -72,23 +68,7 @@ function displayDiplomes(diplomes) {
   const container = document.querySelector('.diplomes-grid');
   if (!container) return;
 
-  const html = diplomes
-    .map(
-      d => `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">${d.title}</h3>
-          <p class="card-subtitle">${d.school}</p>
-        </div>
-        <span class="card-year">${d.year}</span>
-      </div>
-    </div>
-  `
-    )
-    .join('');
-
-  container.innerHTML = html;
+  container.innerHTML = diplomes.map(d => entry(d.year, d.title, d.school)).join('');
   showSection('diplomes');
 }
 
@@ -96,24 +76,7 @@ function displayProjets(projets) {
   const container = document.querySelector('.projets-grid');
   if (!container) return;
 
-  const html = projets
-    .map(
-      p => `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">${p.name}</h3>
-          ${p.techno ? `<p class="card-subtitle">${p.techno}</p>` : ''}
-        </div>
-        ${p.year ? `<span class="card-year">${p.year}</span>` : ''}
-      </div>
-      <p class="card-description">${p.description}</p>
-    </div>
-  `
-    )
-    .join('');
-
-  container.innerHTML = html;
+  container.innerHTML = projets.map(p => entry(p.year || '', p.name, p.techno, p.description)).join('');
   showSection('projets');
 }
 
@@ -124,15 +87,10 @@ function displayApplications(applications) {
   const html = applications
     .map(app => {
       const icon = app.icon?.startsWith('http')
-        ? `<img src="${app.icon}" alt="${app.name}" class="app-icon-img">`
-        : `<div class="app-icon">${app.icon}</div>`;
+        ? `<img src="${app.icon}" alt="" class="app-icon-img" width="18" height="18">`
+        : `<span class="app-icon">${app.icon}</span>`;
 
-      return `
-    <a href="${app.url}" class="app-card" target="_blank" rel="noopener noreferrer">
-      ${icon}
-      <h3 class="app-name">${app.name}</h3>
-    </a>
-  `;
+      return `<a href="${app.url}" class="app-link" target="_blank" rel="noopener noreferrer">${icon}${app.name}</a>`;
     })
     .join('');
 
@@ -146,16 +104,15 @@ function displayCompetences(competences) {
 
   const html = competences
     .map(comp => {
-      const levelDots = Array.from({ length: 5 }, (_, i) =>
-        `<span class="level-dot ${i < comp.level ? 'filled' : ''}"></span>`
+      const levelSquares = Array.from({ length: 5 }, (_, i) =>
+        `<span class="level-square ${i < comp.level ? 'filled' : ''}"></span>`
       ).join('');
 
       return `
-    <div class="competence-card">
-      ${comp.icon ? `<div class="competence-icon">${comp.icon}</div>` : ''}
-      <h3 class="competence-name">${comp.name}</h3>
-      <div class="competence-level">${levelDots}</div>
-    </div>
+    <li class="competence">
+      <span class="competence-name">${comp.name}</span>
+      <span class="competence-level" role="img" aria-label="Niveau ${comp.level} sur 5">${levelSquares}</span>
+    </li>
   `;
     })
     .join('');
@@ -171,10 +128,9 @@ function displayPassions(passions) {
   const html = passions
     .map(
       passion => `
-    <div class="passion-card">
-      ${passion.icon ? `<div class="passion-icon">${passion.icon}</div>` : ''}
-      <h3 class="passion-name">${passion.name}</h3>
-      <p class="passion-description">${passion.description}</p>
+    <div class="entry entry-compact">
+      <p class="entry-aside">${passion.name}</p>
+      <p class="entry-text">${passion.description}</p>
     </div>
   `
     )
@@ -189,19 +145,14 @@ function displayContact(liens) {
   if (!container) return;
 
   const html = liens
-    .map(item => {
-      const icon = item.icon?.startsWith('http') 
-        ? `<img src="${item.icon}" alt="${item.label}" class="contact-icon-img">`
-        : `<div class="contact-icon">${item.icon}</div>`;
-      
-      return `
-    <a href="${item.url}" class="contact-card" target="_blank" rel="noopener noreferrer">
-      ${icon}
-      <h3 class="contact-label">${item.label}</h3>
-      <p class="contact-value">${item.value}</p>
-    </a>
-  `;
-    })
+    .map(
+      item => `
+    <div class="entry entry-compact">
+      <p class="entry-aside">${item.label}</p>
+      <p><a href="${item.url}" class="contact-value" target="_blank" rel="noopener noreferrer">${item.value}</a></p>
+    </div>
+  `
+    )
     .join('');
 
   container.innerHTML = html;

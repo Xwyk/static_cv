@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="développeur fullstack spécialisé php symfony sur la région nantaise">
     <title>Florian LEBOUL - PHP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
     <link rel="stylesheet" href="assets/minified/css/app.min.css">
 </head>
 <body>
@@ -19,24 +22,26 @@
             <div id="nav-links" class="nav-links">
                 <a href="/#accueil" class="nav-link">Accueil</a>
                 <a href="/#competences" class="nav-link">Compétences</a>
-                <a href="/#experiences" class="nav-link">Expériences</a>
-                <a href="/#diplomes" class="nav-link">Diplômes</a>
+                <a href="/#experiences" class="nav-link">Parcours</a>
+                <a href="/#diplomes" class="nav-link">Formation</a>
                 <a href="/#projets" class="nav-link">Projets</a>
-                <a href="/#applications" class="nav-link">Applications</a>
+                <a href="/#applications" class="nav-link">Outils</a>
                 <a href="/#passions" class="nav-link">Passions</a>
                 <a href="/#contact" class="nav-link">Contact</a>
             </div>
-            <button id="print-btn" class="print-btn" type="button" title="Version imprimable">🖨️ Version Imprimable</button>
+            <button id="print-btn" class="print-btn" type="button">Version imprimable</button>
         </div>
     </nav>
 
     <main>
         <section id="accueil" class="section hero">
             <div class="container">
+                <div class="hero-photo">
+                    <img alt="Florian LEBOUL, développeur PHP" class="profile-photo" width="160" height="160">
+                </div>
                 <div class="hero-content">
-                    <img alt="Florian LEBOUL, développeur PHP" class="profile-photo" width="250" height="250">
                     <h1 class="name">Florian Leboul</h1>
-                    <h2 class="job-title">Développeur PHP</h2>
+                    <p class="job-title">Développeur PHP</p>
                     <p class="location"></p>
                     <p class="education"></p>
                     <p class="description"></p>
@@ -46,14 +51,14 @@
 
         <section id="competences" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Compétences</h2>
-                <div class="competences-grid"></div>
+                <h2 class="section-title">Ce que je sais faire</h2>
+                <ul class="competences-grid"></ul>
             </div>
         </section>
 
         <section id="experiences" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Expériences Professionnelles</h2>
+                <h2 class="section-title">Mon parcours</h2>
                 <div class="experiences-grid"></div>
             </div>
         </section>
@@ -67,28 +72,28 @@
 
         <section id="projets" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Projets</h2>
+                <h2 class="section-title">Projets, pro ou perso</h2>
                 <div class="projets-grid"></div>
             </div>
         </section>
 
         <section id="applications" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Applications quotidiennes</h2>
+                <h2 class="section-title">Mes outils au quotidien</h2>
                 <div class="apps-grid"></div>
             </div>
         </section>
 
         <section id="passions" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Passions</h2>
+                <h2 class="section-title">En dehors du code</h2>
                 <div class="passions-grid"></div>
             </div>
         </section>
 
         <section id="contact" class="section hidden">
             <div class="container">
-                <h2 class="section-title">Contact</h2>
+                <h2 class="section-title">Me contacter</h2>
                 <div class="contact-grid"></div>
             </div>
         </section>
@@ -96,7 +101,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; <span class="year"></span> - Florian LEBOUL</p>
+            <p>&copy; <span class="year"></span> Florian Leboul. Page faite main, sans framework.</p>
         </div>
     </footer>
 
