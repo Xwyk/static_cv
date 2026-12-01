@@ -13,6 +13,7 @@
   --margin-line: #e48a8f;
   --highlight: #ffe766;
   --rule: #d5dde4;
+  --ink-light: #b4bdd3;
   --margin: 10rem;
   --gap: 2.5rem;
   --pad: 1.5rem;
@@ -27,6 +28,7 @@
     --margin-line: #9c4a50;
     --highlight: rgb(255 231 102 / 28%);
     --rule: #2c3445;
+    --ink-light: #4b556e;
   }
 }
 
@@ -38,6 +40,7 @@
   --margin-line: #9c4a50;
   --highlight: rgb(255 231 102 / 28%);
   --rule: #2c3445;
+  --ink-light: #4b556e;
 }
 
 html {
@@ -388,11 +391,12 @@ main::before {
 .level-square {
   width: 12px;
   height: 12px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--ink-light);
 }
 
 .level-square.filled {
   background: var(--ink);
+  border-color: var(--ink);
 }
 
 /* =================== Outils =================== */
